@@ -297,6 +297,55 @@ else
 fi
 }
 
+detectar_shell(){
+#!/usr/bin/env sh
+
+# 1. Obtener el nombre del proceso padre real (la shell desde la que lanzas el script)
+PARENT_CMD=$(ps -p "$PPID" -o comm= 2>/dev/null | tr -d '-')
+SHELL_NAME=$(basename "$PARENT_CMD")
+
+# 2. Respaldo por si ps falla: mirar variables exclusivas de cada shell
+if [ -z "$SHELL_NAME" ]; then
+  if [ -n "$FISH_VERSION" ]; then
+    SHELL_NAME="fish"
+  elif [ -n "$ZSH_VERSION" ]; then
+    SHELL_NAME="zsh"
+  elif [ -n "$BASH_VERSION" ]; then
+    SHELL_NAME="bash"
+  else
+    SHELL_NAME=$(basename "$SHELL")
+  fi
+fi
+
+echo "Shell activa detectada: $SHELL_NAME"
+
+case "$SHELL_NAME" in
+  bash)
+    RC_FILE="$HOME/.bashrc"
+    ;;
+  zsh)
+    RC_FILE="$HOME/.zshrc"
+    ;;
+  fish)
+    RC_FILE="$HOME/.config/fish/config.fish"
+    mkdir -p "$HOME/.config/fish"
+    ;;
+  *)
+    echo "Shell '$SHELL_NAME' no soportada automáticamente."
+    exit 1
+    ;;
+esac
+
+touch "$RC_FILE"
+
+if grep -qE '^[[:space:]]*fastfetch\b' "$RC_FILE"; then
+  echo "Fastfetch ya estaba configurado en $RC_FILE."
+else
+  printf "\n# Ejecutar fastfetch al abrir la terminal\nfastfetch\n" >> "$RC_FILE"
+  echo "¡Listo! Se ha añadido fastfetch a $RC_FILE."
+fi
+}
+
 #logica de inicio
 clear
 menu_info
@@ -587,7 +636,8 @@ else
         echo -e " Creando carpeta (scripts) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; mkdir /home/$(whoami)/scripts; sleep 1
     fi
 
-    echo "Buscando tu shell"; read p
+    detectar_shell
+
     exit
 
     echo -e " Creando fichero de configuracion (Ejecutar_scripts.config) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; cp Ejecutar_scripts.config /home/$(whoami)/.Ejecutar_scripts.config; sleep 1
