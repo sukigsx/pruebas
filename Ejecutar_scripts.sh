@@ -332,7 +332,8 @@ case "$SHELL_NAME" in
     ;;
   *)
     echo -e "${rojo} Shell '${borra_colores}$SHELL_NAME${rojo}' no soportada automáticamente.${borra_colores}"
-    echo -e "${amarillo} Se necesita una SHELL compatible (${borra_colores}bash, zsh o fish${amarillo})${borra_colores}"
+    echo -e "${amarillo} Se necesita una SHELL compatible (${borra_colores}bash zsh o fish${amarillo})${borra_colores}"
+    echo ""
     exit 1
     ;;
 esac
