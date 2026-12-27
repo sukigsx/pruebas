@@ -626,6 +626,8 @@ if [ -f "$FILE_CHECK" ] && grep -q "^source /home/$(whoami)/.Ejecutar_scripts.co
     esac
     done
 else
+    read -p "Quieres instala el programa ? " pp
+
     echo -e "${verde} Instalando:${borra_colores}"
     echo ""
 
