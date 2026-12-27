@@ -307,13 +307,10 @@ SHELL_NAME=$(basename "$PARENT_CMD")
 if [ -z "$SHELL_NAME" ]; then
   if [ -n "$FISH_VERSION" ]; then
     SHELL_NAME="fish"
-    FICHERO_CONFIGURACION="ControlScripts_fish.config"
   elif [ -n "$ZSH_VERSION" ]; then
     SHELL_NAME="zsh"
-    FICHERO_CONFIGURACION="ControlScripts_zsh.config"
   elif [ -n "$BASH_VERSION" ]; then
     SHELL_NAME="bash"
-    FICHERO_CONFIGURACION="ControlScripts_bash.config"
   else
     SHELL_NAME=$(basename "$SHELL")
   fi
@@ -324,13 +321,16 @@ echo -e "${azul} Shell activa detectada:${borra_colores} $SHELL_NAME"
 case "$SHELL_NAME" in
   bash)
     RC_FILE="$HOME/.bashrc"
+    FICHERO_CONFIGURACION="ControlScripts_bash.config"
     ;;
   zsh)
     RC_FILE="$HOME/.zshrc"
+    FICHERO_CONFIGURACION="ControlScripts_zsh.config"
     ;;
   fish)
     RC_FILE="$HOME/.config/fish/config.fish"
-    mkdir -p "$HOME/.config/fish"
+    FICHERO_CONFIGURACION="ControlScripts_fish.config"
+    #mkdir -p "$HOME/.config/fish"
     ;;
   *)
     echo -e "${rojo} Shell '${borra_colores}$SHELL_NAME${rojo}' no soportada automáticamente.${borra_colores}"
