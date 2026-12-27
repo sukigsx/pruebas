@@ -603,8 +603,8 @@ if [ -f "$FILE_CHECK" ] && grep -q "^source /home/$(whoami)/.Ejecutar_scripts.co
             echo -e "${verde} Desistalando:${borra_colores}"
             echo ""
             echo -e " Eliminado carpeta (scripts) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; rm -r /home/$(whoami)/scripts 2>/dev/null; sleep 1
-            echo -e " Eliminado fichero de configuracion (Ejecutar_scripts.config) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; rm /home/$(whoami)/.Ejecutar_scripts.config 2>/dev/null; sleep 1
-            echo -e " Eliminada la entrada en (.bashrc) [${verde}ok${borra_colores}]."; sed -i "\|^source $HOME/.Ejecutar_scripts.config$|d" "$HOME/.bashrc"; sleep 1
+            echo -e " Eliminado fichero de configuracion (ControlScripts.config) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; rm /home/$(whoami)/.ControlScripts.config 2>/dev/null; sleep 1
+            echo -e " Eliminada la entrada en ($RC_FILE) [${verde}ok${borra_colores}]."; sed -i "\|^source $HOME/.Ejecutar_scripts.config$|d" "$RC_FILE"; sleep 1
             echo ""
             echo -e "${verde} Desistalacion completa.${borra_colores}"
             echo ""
@@ -641,9 +641,9 @@ else
         echo -e " Creando carpeta (scripts) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; mkdir /home/$(whoami)/scripts; sleep 1
     fi
 
-    echo -e " Creando fichero de configuracion (Ejecutar_scripts.config) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; cp Ejecutar_scripts.config /home/$(whoami)/.Ejecutar_scripts.config; sleep 1
-    echo -e " Creando entrada en (.bashrc) [${verde}ok${borra_colores}]."; echo "source /home/$(whoami)/.Ejecutar_scripts.config" >> /home/$(whoami)/.bashrc; sleep 1
-    echo -e " Incluyendo este script a tu carpeta de scripts [${verde}ok${borra_colores}]."; cp Ejecutar_scripts.sh /home/$(whoami)/scripts/; sleep 1
+    echo -e " Creando fichero de configuracion (ControlScripts.config) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; cp ControlScripts.config /home/$(whoami)/.ControlScripts.config; sleep 1
+    echo -e " Creando entrada en ($SHELL_NAME) [${verde}ok${borra_colores}]."; echo "source /home/$(whoami)/.ControlScripts.config" >> $RC_FILE ; sleep 1
+    echo -e " Incluyendo este script a tu carpeta de scripts [${verde}ok${borra_colores}]."; cp ControlScripts.sh /home/$(whoami)/scripts/; sleep 1
     echo ""
     echo -e " Instalacion completada [${verde}ok${borra_colores}] ."
     echo ""
