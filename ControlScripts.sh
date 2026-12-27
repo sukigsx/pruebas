@@ -391,6 +391,7 @@ fi
 sleep 2
 clear
 menu_info
+detectar_shell
 #empieza lo gordo
 #comprobar si ya esta instalado.
 comprobar_instalado(){
@@ -627,8 +628,6 @@ if [ -f "$FILE_CHECK" ] && grep -q "^source /home/$(whoami)/.Ejecutar_scripts.co
 else
     read -p "Quieres instala el programa ? " pp
 
-        detectar_shell
-        exit
 
     echo -e "${verde} Instalando:${borra_colores}"
 
