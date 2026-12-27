@@ -317,7 +317,7 @@ if [ -z "$SHELL_NAME" ]; then
   fi
 fi
 
-echo "Shell activa detectada: $SHELL_NAME"
+echo -e "${azul} Shell activa detectada:${borra_colores} $SHELL_NAME"
 
 case "$SHELL_NAME" in
   bash)
@@ -331,11 +331,12 @@ case "$SHELL_NAME" in
     mkdir -p "$HOME/.config/fish"
     ;;
   *)
-    echo "Shell '$SHELL_NAME' no soportada automáticamente."
+    echo -e "${rojo} Shell '${borra_colores}$SHELL_NAME${rojo}' no soportada automáticamente.${borra_colores}"
+    echo -e "${amarillo} Se necesita una SHELL compatible (${borra_colores}bash, zsh o fish${amarillo})${borra_colores}"
     exit 1
     ;;
 esac
-
+echo -e "${azul} Ruta fifero configuracion:${borra_colores} $RC_FILE"
 #touch "$RC_FILE"
 
 #if grep -qE '^[[:space:]]*fastfetch\b' "$RC_FILE"; then
