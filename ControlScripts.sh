@@ -605,7 +605,7 @@ if [ -f "$FILE_CHECK" ] && grep -q "^source /home/$(whoami)/.ControlScripts.conf
             echo ""
             echo -e " Eliminado carpeta (scripts) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; rm -r /home/$(whoami)/scripts 2>/dev/null; sleep 1
             echo -e " Eliminado fichero de configuracion (ControlScripts.config) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; rm /home/$(whoami)/.ControlScripts.config 2>/dev/null; sleep 1
-            echo -e " Eliminada la entrada en ($RC_FILE) [${verde}ok${borra_colores}]."; sed -i "\|^source $HOME/.Ejecutar_scripts.config$|d" "$RC_FILE"; sleep 1
+            echo -e " Eliminada la entrada en ($RC_FILE) [${verde}ok${borra_colores}]."; sed -i "\|^source $HOME/.ControlScripts.config$|d" "$RC_FILE"; sleep 1
             echo ""
             echo -e "${verde} Desistalacion completa.${borra_colores}"
             echo ""
