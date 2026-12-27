@@ -336,14 +336,14 @@ case "$SHELL_NAME" in
     ;;
 esac
 
-touch "$RC_FILE"
+#touch "$RC_FILE"
 
-if grep -qE '^[[:space:]]*fastfetch\b' "$RC_FILE"; then
-  echo "Fastfetch ya estaba configurado en $RC_FILE."
-else
-  printf "\n# Ejecutar fastfetch al abrir la terminal\nfastfetch\n" >> "$RC_FILE"
-  echo "¡Listo! Se ha añadido fastfetch a $RC_FILE."
-fi
+#if grep -qE '^[[:space:]]*fastfetch\b' "$RC_FILE"; then
+#  echo "Fastfetch ya estaba configurado en $RC_FILE."
+#else
+#  printf "\n# Ejecutar fastfetch al abrir la terminal\nfastfetch\n" >> "$RC_FILE"
+#  echo "¡Listo! Se ha añadido fastfetch a $RC_FILE."
+#fi
 }
 
 #logica de inicio
