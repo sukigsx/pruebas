@@ -398,7 +398,7 @@ comprobar_instalado(){
 FILE_CHECK="$HOME/.ControlScripts.config"
 #BASHRC_FILE="$HOME/.bashrc"
 
-if [ -f "$FILE_CHECK" ] && grep -q "^source /home/$(whoami)/.Ejecutar_scripts.config" "$RC_FILE" 2>/dev/null; then
+if [ -f "$FILE_CHECK" ] && grep -q "^source /home/$(whoami)/.ControlScripts.config" "$RC_FILE" 2>/dev/null; then
     while true; do
     clear
     menu_info
