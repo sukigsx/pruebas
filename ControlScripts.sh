@@ -316,7 +316,7 @@ if [ -z "$SHELL_NAME" ]; then
   fi
 fi
 
-echo -ne "\r${azul} Shell activa detectada:${borra_colores} $SHELL_NAME"
+echo -e "${azul} Shell activa detectada:${borra_colores} $SHELL_NAME"
 
 case "$SHELL_NAME" in
   bash)
@@ -627,8 +627,10 @@ if [ -f "$FILE_CHECK" ] && grep -q "^source /home/$(whoami)/.Ejecutar_scripts.co
 else
     read -p "Quieres instala el programa ? " pp
 
+        detectar_shell
+        exit
+
     echo -e "${verde} Instalando:${borra_colores}"
-    echo ""
 
     #comprueba si existe la carpeta /home/usuario/.config y si no esta la crea
     if [ -d /home/$(whoami)/scripts ]
@@ -638,10 +640,6 @@ else
         # Crear la carpeta .config si no existe
         echo -e " Creando carpeta (scripts) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; mkdir /home/$(whoami)/scripts; sleep 1
     fi
-
-    detectar_shell
-
-    exit
 
     echo -e " Creando fichero de configuracion (Ejecutar_scripts.config) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; cp Ejecutar_scripts.config /home/$(whoami)/.Ejecutar_scripts.config; sleep 1
     echo -e " Creando entrada en (.bashrc) [${verde}ok${borra_colores}]."; echo "source /home/$(whoami)/.Ejecutar_scripts.config" >> /home/$(whoami)/.bashrc; sleep 1
