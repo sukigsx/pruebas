@@ -398,10 +398,10 @@ detectar_shell
 #empieza lo gordo
 #comprobar si ya esta instalado.
 comprobar_instalado(){
-FILE_CHECK="$HOME/.ControlScripts.config"
+#FILE_CHECK="$HOME/.ControlScripts.config"
 #BASHRC_FILE="$HOME/.bashrc"
 
-if [ -f "$FILE_CHECK" ] && grep -q "^source /home/$(whoami)/.$FICHERO_CONFIGURACION" "$RC_FILE" 2>/dev/null; then
+if [ -f "$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$FICHERO_CONFIGURACION" "$RC_FILE" 2>/dev/null; then
     while true; do
     clear
     menu_info
