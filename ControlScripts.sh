@@ -298,7 +298,7 @@ fi
 }
 
 detectar_shell(){
-echo -e "/r"
+echo -ne "/r"
 # 1. Obtener el nombre del proceso padre real (la shell desde la que lanzas el script)
 PARENT_CMD=$(ps -p "$PPID" -o comm= 2>/dev/null | tr -d '-')
 SHELL_NAME=$(basename "$PARENT_CMD")
