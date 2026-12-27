@@ -298,7 +298,7 @@ fi
 }
 
 detectar_shell(){
-echo -ne "\r"
+
 # 1. Obtener el nombre del proceso padre real (la shell desde la que lanzas el script)
 PARENT_CMD=$(ps -p "$PPID" -o comm= 2>/dev/null | tr -d '-')
 SHELL_NAME=$(basename "$PARENT_CMD")
@@ -316,7 +316,7 @@ if [ -z "$SHELL_NAME" ]; then
   fi
 fi
 
-echo -e "${azul} Shell activa detectada:${borra_colores} $SHELL_NAME"
+echo -ne "\r${azul} Shell activa detectada:${borra_colores} $SHELL_NAME"
 
 case "$SHELL_NAME" in
   bash)
