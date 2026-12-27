@@ -307,10 +307,13 @@ SHELL_NAME=$(basename "$PARENT_CMD")
 if [ -z "$SHELL_NAME" ]; then
   if [ -n "$FISH_VERSION" ]; then
     SHELL_NAME="fish"
+    FICHERO_CONFIGURACION="ControlScripts_fish.config"
   elif [ -n "$ZSH_VERSION" ]; then
     SHELL_NAME="zsh"
+    FICHERO_CONFIGURACION="ControlScripts_zsh.config"
   elif [ -n "$BASH_VERSION" ]; then
     SHELL_NAME="bash"
+    FICHERO_CONFIGURACION="ControlScripts_bash.config"
   else
     SHELL_NAME=$(basename "$SHELL")
   fi
@@ -639,8 +642,8 @@ else
         echo -e " Creando carpeta (scripts) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; mkdir /home/$(whoami)/scripts; sleep 1
     fi
 
-    echo -e " Creando fichero de configuracion (ControlScripts.config) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; cp ControlScripts.config /home/$(whoami)/.ControlScripts.config; sleep 1
-    echo -e " Creando entrada en ($SHELL_NAME) [${verde}ok${borra_colores}]."; echo "source /home/$(whoami)/.ControlScripts.config" >> $RC_FILE ; sleep 1
+    echo -e " Creando fichero de configuracion ($FICHERO_CONFIGURACION) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; cp $FICHERO_CONFIGURACION /home/$(whoami)/.$FICHERO_CONFIGURACION; sleep 1
+    echo -e " Creando entrada en ($SHELL_NAME) en ($RC_FILE) [${verde}ok${borra_colores}]."; echo "source /home/$(whoami)/.$FICHERO_CONFIGURACION" >> $RC_FILE ; sleep 1
     echo -e " Incluyendo este script a tu carpeta de scripts [${verde}ok${borra_colores}]."; cp ControlScripts.sh /home/$(whoami)/scripts/; sleep 1
     echo ""
     echo -e " Instalacion completada [${verde}ok${borra_colores}] ."
