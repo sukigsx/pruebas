@@ -626,6 +626,7 @@ if [ -f "$HOME/.$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$
                     break
 
                 else
+                    echo ""
                     echo -e "${rojo} Opción no válida. Debes introducir 's' o 'n'.${borra_colores}"
                     sleep 1
                     continue
@@ -641,6 +642,7 @@ if [ -f "$HOME/.$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$
             echo ""
             echo -e "${amarillo} Tienes que reiniciar la terminal para que surjan efecto los cambios.${borra_colores}"
             echo ""
+            read -rp "$(echo -e "${verde} Proceso terminado.${borra_colores} Pulsa una tecla para continuar")" pause
             exit
             ;;
 
