@@ -607,8 +607,8 @@ if [ -f ".$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$FICHER
             echo -e "${verde} Desistalando:${borra_colores}"
             echo ""
             echo -e " Eliminado carpeta (scripts) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; rm -r /home/$(whoami)/scripts 2>/dev/null; sleep 1
-            echo -e " Eliminado fichero de configuracion ($FICHERO_CONFIGURACION) [${verde}ok${borra_colores}]."; rm /$HOME/.$FICHERO_CONFIGURACION 2>/dev/null; sleep 1
-            echo -e " Eliminada la entrada en ($RC_FILE) [${verde}ok${borra_colores}]."; sed -i "\|^source $FICHERO_CONFIGURACION$|d" "$RC_FILE"; sleep 1
+            echo -e " Eliminado fichero de configuracion ($FICHERO_CONFIGURACION) [${verde}ok${borra_colores}]."; rm $HOME/.$FICHERO_CONFIGURACION 2>/dev/null; sleep 1
+            echo -e " Eliminada la entrada en ($RC_FILE) [${verde}ok${borra_colores}]."; sed -i "\|^source $HOME/$FICHERO_CONFIGURACION$|d" "$RC_FILE"; sleep 1
             echo ""
             echo -e "${verde} Desistalacion completa.${borra_colores}"
             echo ""
