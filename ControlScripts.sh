@@ -659,7 +659,7 @@ if [ -f "$HOME/.$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$
     esac
     done
 else
-    echo -e "${verde} Instalando:${borra_colores}"
+    echo -e "${verde} Instalando:${borra_colores}"; echo ""
 
     #comprueba si existe la carpeta /home/usuario/.config y si no esta la crea
     if [ -d /home/$(whoami)/scripts ]
