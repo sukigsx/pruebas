@@ -606,14 +606,34 @@ if [ -f "$HOME/.$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$
             echo ""
             echo -e "${verde} Desistalando:${borra_colores}"
             echo ""
-            echo -e " Nota. Si eliminas la carpeta (scrips) y todo su contenido."
+            echo -e "${amarillo} Nota.${borra_colores} Si eliminas la carpeta (scrips) y todo su contenido."
             echo -e "       Ten en cuenta que si tienes otras Shell con ControlScript"
             echo -e "       instalado tendra un funcionamiento incorrecto."
-            read -rp "$(echo -e "${amarillo} Eliminar la carpeta (scripts) de $HOME ? ${verde}(s/n)${borra_colores}: ")" sn
-            exit
+            echo ""
+            while true; do
+                read -rp "$(echo -e "${amarillo} Eliminar la carpeta (${borra_colores}scripts${amarillo}) de${borra_colores} $HOME${amarillo} ? ${verde}(s/n)${borra_colores}: ")" sn
+
+                if [[ "$sn" == [sS] ]]; then
+                    rm -rf "$HOME/scripts" 2>/dev/null
+                    echo -e " Eliminada carpeta (scripts) en $HOME/ [${verde}ok${borra_colores}]."
+                    rm -r /home/$(whoami)/scripts 2>/dev/null
+                    sleep 1
+                    break
+
+                elif [[ "$sn" == [nN] ]]; then
+                    echo -e "${verde} NO se borra la carpeta (scripts)${borra_colores}"
+                    sleep 1
+                    break
+
+                else
+                    echo -e "${rojo} Opción no válida. Debes introducir 's' o 'n'.${borra_colores}"
+                    sleep 1
+                    continue
+                fi
+            done
 
 
-            echo -e " Eliminado carpeta (scripts) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; rm -r /home/$(whoami)/scripts 2>/dev/null; sleep 1
+            #echo -e " Eliminado carpeta (scripts) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; rm -r /home/$(whoami)/scripts 2>/dev/null; sleep 1
             echo -e " Eliminado fichero de configuracion ($FICHERO_CONFIGURACION) [${verde}ok${borra_colores}]."; rm $HOME/.$FICHERO_CONFIGURACION 2>/dev/null; sleep 1
             echo -e " Eliminada la entrada en ($RC_FILE) [${verde}ok${borra_colores}]."; sed -i "\|^source $HOME/.$FICHERO_CONFIGURACION$|d" "$RC_FILE"; sleep 1
             echo ""
