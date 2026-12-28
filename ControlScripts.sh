@@ -615,13 +615,14 @@ if [ -f "$HOME/.$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$
 
                 if [[ "$sn" == [sS] ]]; then
                     rm -rf "$HOME/scripts" 2>/dev/null
+                    echo ""
                     echo -e " Eliminada carpeta (scripts) en $HOME/ [${verde}ok${borra_colores}]."
-                    rm -r /home/$(whoami)/scripts 2>/dev/null
                     sleep 1
                     break
 
                 elif [[ "$sn" == [nN] ]]; then
-                    echo -e "${verde} NO se borra la carpeta (scripts)${borra_colores}"
+                    echo ""
+                    echo -e " NO se borra la carpeta (scripts) [${verde}ok${borra_colores}]"
                     sleep 1
                     break
 
@@ -642,7 +643,7 @@ if [ -f "$HOME/.$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$
             echo ""
             echo -e "${amarillo} Tienes que reiniciar la terminal para que surjan efecto los cambios.${borra_colores}"
             echo ""
-            read -rp "$(echo -e "${verde} Proceso terminado.${borra_colores} Pulsa una tecla para continuar")" pause
+            read pause
             exit
             ;;
 
