@@ -606,6 +606,13 @@ if [ -f "$HOME/.$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$
             echo ""
             echo -e "${verde} Desistalando:${borra_colores}"
             echo ""
+            echo -e " Nota. Si eliminas la carpeta (scrips) y todo su contenido."
+            echo -e "       Ten en cuenta que si tienes otras Shell con ControlScript"
+            echo -e "       instalado tendra un funcionamiento incorrecto."
+            read -rp "$(echo -e "${amarillo} Eliminar la carpeta (scripts) de $HOME ? ${verde}(s/n)${borra_colores}: ")" sn
+            exit
+
+
             echo -e " Eliminado carpeta (scripts) en /home/$(whoami)/ [${verde}ok${borra_colores}]."; rm -r /home/$(whoami)/scripts 2>/dev/null; sleep 1
             echo -e " Eliminado fichero de configuracion ($FICHERO_CONFIGURACION) [${verde}ok${borra_colores}]."; rm $HOME/.$FICHERO_CONFIGURACION 2>/dev/null; sleep 1
             echo -e " Eliminada la entrada en ($RC_FILE) [${verde}ok${borra_colores}]."; sed -i "\|^source $HOME/.$FICHERO_CONFIGURACION$|d" "$RC_FILE"; sleep 1
