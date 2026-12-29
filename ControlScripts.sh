@@ -647,6 +647,46 @@ if [ -f "$HOME/.$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$
             exit
             ;;
 
+         90)  # Ayuda
+            clear
+            echo -e "$(cat << EOF
+            ${azul}=================================================================${borra_colores}
+            ${rosa}                   AYUDA - EJECUTAR_SCRIPTS                      ${borra_colores}
+            ${azul}=================================================================${borra_colores}
+
+            ${amarillo}¿Qué es Ejecutar_scripts?${borra_colores}
+            Es un gestor interactivo que centraliza tus scripts en ${turquesa}$HOME/scripts/${borra_colores}
+            para que puedas lanzarlos rápidamente desde cualquier terminal
+            escribiendo simplemente el comando ${verde}scripts${borra_colores}.
+
+            ${amarillo}Opciones del menú:${borra_colores}
+                ${azul}1. Incluir scripts:${borra_colores} Busca archivos .sh o carpetas de aplicaciones
+                          en tu directorio personal y los copia a tu carpeta de scripts.
+                ${azul}2. Quitar scripts:${borra_colores} Permite seleccionar y eliminar scripts o
+                          carpetas que ya no necesites (protege Ejecutar_scripts).
+                ${azul}3. Guardar tus scripts:${borra_colores} Hace una copia de seguridad de los
+                          scripts que elijas en la ruta absoluta que le indiques.
+                ${azul}4. Instalar scripts de sukigsx:${borra_colores} Se conecta a GitHub y descarga
+                          automáticamente cualquiera de mis herramientas en tu equipo.
+                ${azul}5. Ver scripts actuales:${borra_colores} Muestra el listado de todos los
+                          scripts .sh disponibles actualmente para ejecutar.
+               ${azul}10. Desinstalar:${borra_colores} Elimina la configuración de tu shell ($RC_FILE)
+                          y te pregunta si deseas borrar también la carpeta ${turquesa}scripts${borra_colores}.
+
+                ${amarillo}Controles en los selectores (fzf):${borra_colores}
+                            - ${verde}Flechas ↑ / ↓:${borra_colores} Moverse por la lista.
+                            - ${verde}Tabulador (Tab):${borra_colores} Marcar o desmarcar varios elementos a la vez.
+                            - ${verde}Enter:${borra_colores} Confirmar selección.
+                            - ${verde}Esc:${borra_colores} Cancelar o volver atrás.
+
+                ${azul}=================================================================${borra_colores}
+EOF
+)"
+            echo ""
+            read -rp "$(echo -e " ${verde}Pulsa Enter para volver al menú principal...${borra_colores}")" pause
+            ;;
+
+
         99)  #Saliendo del programa.
             ctrl_c
             ;;
