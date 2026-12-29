@@ -662,7 +662,7 @@ if [ -f "$HOME/.$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$
                    en tu directorio personal y los copia a tu carpeta de scripts.
                 ${azul}2. Quitar scripts:${borra_colores}
                    Permite seleccionar y eliminar scripts o
-                   carpetas que ya no necesites (protege Ejecutar_scripts).
+                   carpetas que ya no necesites (protege ControlScripts).
                 ${azul}3. Guardar tus scripts:${borra_colores}
                    Hace una copia de seguridad de los
                    scripts que elijas en la ruta absoluta que le indiques.
