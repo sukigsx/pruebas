@@ -649,6 +649,7 @@ if [ -f "$HOME/.$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$
 
          90)  # Ayuda
             clear
+            menu_info
             echo -e "$(cat << EOF
             ${azul}============================================================================${borra_colores}
             ${rosa}                          AYUDA - EJECUTAR_SCRIPTS                          ${borra_colores}
