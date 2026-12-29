@@ -478,7 +478,7 @@ if [ -f "$HOME/.$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$
             ;;
 
         2)  # Utiliza fzf para seleccionar una carpeta o directorio
-            selected_dirs=$(find /home/$(whoami)/scripts -mindepth 1 -maxdepth 1 ! -name "Ejecutar_scripts.*" | fzf --reverse --prompt="Selecciona scripts y carpetas: Info: (tab = Marcar múltiples) (Enter = Seleccionar) (Esc = Salir)" --header="Selecciona lo que quieres borrar:" --no-info --multi)
+            selected_dirs=$(find /home/$(whoami)/scripts -mindepth 1 -maxdepth 1 ! -name "ControlScripts.*" | fzf --reverse --prompt="Selecciona scripts y carpetas: Info: (tab = Marcar múltiples) (Enter = Seleccionar) (Esc = Salir)" --header="Selecciona lo que quieres borrar:" --no-info --multi)
 
             for borrar in $selected_dirs; do
                 sudo rm -r $borrar
@@ -660,8 +660,10 @@ if [ -f "$HOME/.$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$
             escribiendo simplemente el comando ${verde}scripts${borra_colores}.
 
             ${amarillo}Opciones del menú:${borra_colores}
-                ${azul}1. Incluir scripts:${borra_colores} Busca archivos .sh o carpetas de aplicaciones
+                ${azul}1. Incluir scripts:${borra_colores}
+                          Busca archivos .sh o carpetas de aplicaciones
                           en tu directorio personal y los copia a tu carpeta de scripts.
+
                 ${azul}2. Quitar scripts:${borra_colores} Permite seleccionar y eliminar scripts o
                           carpetas que ya no necesites (protege Ejecutar_scripts).
                 ${azul}3. Guardar tus scripts:${borra_colores} Hace una copia de seguridad de los
