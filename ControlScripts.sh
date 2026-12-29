@@ -661,8 +661,8 @@ if [ -f "$HOME/.$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$
 
             ${amarillo}Opciones del menú:${borra_colores}
                 ${azul}1. Incluir scripts:${borra_colores}
-                          Busca archivos .sh o carpetas de aplicaciones
-                          en tu directorio personal y los copia a tu carpeta de scripts.
+                     Busca archivos .sh o carpetas de aplicaciones
+                     en tu directorio personal y los copia a tu carpeta de scripts.
 
                 ${azul}2. Quitar scripts:${borra_colores} Permite seleccionar y eliminar scripts o
                           carpetas que ya no necesites (protege Ejecutar_scripts).
