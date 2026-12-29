@@ -651,9 +651,6 @@ if [ -f "$HOME/.$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$
             clear
             menu_info
             echo -e "$(cat << EOF
-            ${azul}============================================================================${borra_colores}
-            ${rosa}                          AYUDA - EJECUTAR_SCRIPTS                          ${borra_colores}
-            ${azul}============================================================================${borra_colores}
 
             ${amarillo}¿Qué es Ejecutar_scripts?${borra_colores}
             Es un gestor interactivo que centraliza tus scripts en ${turquesa}$HOME/scripts/${borra_colores}
@@ -679,8 +676,6 @@ if [ -f "$HOME/.$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$
                ${azul}10. Desinstalar:${borra_colores}
                   Elimina la configuración de tu shell ($RC_FILE)
                   y te pregunta si deseas borrar también la carpeta ${turquesa}scripts${borra_colores}.
-
-            ${azul}============================================================================${borra_colores}
 EOF
 )"
             echo ""
