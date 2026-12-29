@@ -651,7 +651,6 @@ if [ -f "$HOME/.$FICHERO_CONFIGURACION" ] && grep -q "^source /home/$(whoami)/.$
             clear
             menu_info
             echo -e "$(cat << EOF
-
             ${amarillo}¿Qué es Ejecutar_scripts?${borra_colores}
             Es un gestor interactivo que centraliza tus scripts en ${turquesa}$HOME/scripts/${borra_colores}
             para que puedas lanzarlos rápidamente desde cualquier terminal
